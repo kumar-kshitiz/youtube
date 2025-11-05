@@ -1,6 +1,6 @@
 import 'dotenv/config'
 import express from "express";
-const app = express();
+import {app} from "./app.js";
 const port=process.env.PORT || 8080;
 import connectDB from './db/index.js';
 // import mongoose from "mongoose";
@@ -12,6 +12,9 @@ connectDB()
     app.listen(port,()=>{
         console.log(`${port} is listening`);
     });
+    app.get('/',(req,res)=>{
+        res.send("Working");
+    })
 })
 .catch((err)=>{
     console.log("Connection Failed",err);
